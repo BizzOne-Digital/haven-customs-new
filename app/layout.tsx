@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter, Oswald, Roboto_Condensed } from "next/font/google";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // Display headings: Anton (italic is a synthesised slant). Service titles: Roboto Condensed.
@@ -9,10 +10,8 @@ const robotoCondensed = Roboto_Condensed({ subsets: ["latin"], weight: ["700"], 
 const oswald = Oswald({ subsets: ["latin"], weight: ["500"], variable: "--font-oswald", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteUrl()),
   title: { default: "Tint, PPF & Tires in Scarborough, ON | Haven Customs", template: "%s | Haven Customs" },
   description:
     "Window tint, paint protection, dashcams, CarPlay, lighting, exterior styling and tire services in Scarborough, ON.",

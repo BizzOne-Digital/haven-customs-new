@@ -1,6 +1,13 @@
 import type { PublicProduct, PublicSettings } from "./queries";
 
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/** Public site origin: NEXT_PUBLIC_SITE_URL, else the Vercel production domain, else localhost (dev). */
+export const siteUrl = () =>
+  (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
 
 export const BUSINESS_ID = () => `${siteUrl()}/#business`;
 const LEGAL_NAME = "Haven Customs Tint & Tire Inc.";
